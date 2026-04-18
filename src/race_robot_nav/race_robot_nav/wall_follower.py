@@ -62,7 +62,8 @@ class WallFollower(Node):
         )
 
     def get_range_at_angle(self, scan: LaserScan, angle_deg: float) -> float:
-        """Get the range reading at a specific angle (degrees).
+        """
+        Get the range reading at a specific angle (degrees).
 
         0° = front, 90° = left, -90° = right, 180° = back.
         Returns inf if out of range.
