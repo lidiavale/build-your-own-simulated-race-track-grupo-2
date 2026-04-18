@@ -19,10 +19,11 @@ Algorithm:
 """
 
 import math
+
+from geometry_msgs.msg import Twist
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import LaserScan
-from geometry_msgs.msg import Twist
 
 
 class WallFollower(Node):
@@ -100,20 +101,23 @@ class WallFollower(Node):
         # that reads ~0.51m regardless of actual geometry. To bypass this and
         # allow a larger detection distance, we sample slightly off-center:
         front_leftish = self.get_range_at_angle(scan, -30.0)  # Robot +15°
-        front_rightish = self.get_range_at_angle(scan, -60.0) # Robot -15°
+        front_rightish = self.get_range_at_angle(scan, -60.0)  # Robot -15°
         front_right = self.get_range_at_angle(scan, -90.0)    # Robot -45°
-        
+
         # Filtros de robustez específicos por ângulo (projeção do pitch no chão)
         # Frente (~0.53m):
-        if 0.45 < front_leftish < 0.65: front_leftish = float('inf')
-        if 0.45 < front_rightish < 0.65: front_rightish = float('inf')
+        if 0.45 < front_leftish < 0.65:
+            front_leftish = float('inf')
+        if 0.45 < front_rightish < 0.65:
+            front_rightish = float('inf')
         # Diagonal (~0.72m):
-        if 0.65 < front_right < 0.82: front_right = float('inf')
-        
+        if 0.65 < front_right < 0.82:
+            front_right = float('inf')
+
         front = min(front_leftish, front_rightish)
-        
-        right = self.get_range_at_angle(scan, -135.0) # Robot -90°
-        rear_right = self.get_range_at_angle(scan, -150.0) # Robot -105°
+
+        right = self.get_range_at_angle(scan, -135.0)  # Robot -90°
+        rear_right = self.get_range_at_angle(scan, -150.0)  # Robot -105°
 
         cmd = Twist()
 
@@ -159,19 +163,19 @@ class WallFollower(Node):
             # FOLLOW the right wall with a robust PD control
             # Usando front_right e right para estimar alinhamento com a parede,
             # sem usar arctan, evitando saltos ruidosos e giros indesejados.
-            
+
             raw_error_d = self.desired_dist - right
             error_d = max(-0.8, min(0.8, raw_error_d))
 
             if right < float('inf') and front_right < float('inf'):
-                # Se estamos paralelos à parede, front_right (45 graus a frente do right) 
+                # Se estamos paralelos à parede, front_right (45 graus a frente do right)
                 # deveria ser right / cos(45) = right * 1.414
                 expected_fr = right * 1.414
                 heading_error = expected_fr - front_right
                 heading_error = max(-1.0, min(1.0, heading_error))
-                
-                # Se heading_error > 0, front_right é menor que o esperado -> estamos virados pra parede -> virar esquerda (+)
-                # Se heading_error < 0, estamos virados para longe da parede -> virar direita (-)
+
+                # Se heading_error > 0, front_right é menor que esperado -> virado pra parede
+                # Se heading_error < 0, estamos virados para longe da parede
                 angular_correction = self.kp * error_d + (self.kp * 1.5) * heading_error
             else:
                 angular_correction = self.kp * error_d
@@ -183,7 +187,7 @@ class WallFollower(Node):
 
             # O segredo para não andar em círculos:
             # Limitar agressivamente a capacidade de virar para a direita (negativo).
-            # Assim, ele fará curvas abertas para a direita, mas curvas fechadas para a esquerda (fugir da parede).
+            # Assim, ele fará curvas abertas para a direita, mas curvas fechadas para a esquerda.
             cmd.angular.z = max(-self.max_angular * 0.45,
                                 min(self.max_angular, angular_correction))
             state = 'FOLLOW'
