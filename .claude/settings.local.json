@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker exec strange_babbage *)",
+      "Bash(docker exec *)",
+      "Bash(cat \"C:\\\\\\\\Users\\\\\\\\FRANCI~1\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\claude\\\\\\\\C--Users-Francisco-Downloads-Lucas-4-build-your-own-simulated-race-track-grupo-2\\\\\\\\fdc7873b-9ad2-4cd0-b9ef-e9834751d273\\\\\\\\tasks\\\\\\\\bc8c7ps3v.output\")",
+      "Bash(cat *)"
+    ]
+  }
+}
