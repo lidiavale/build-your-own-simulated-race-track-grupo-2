@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<sdf version="1.10">
+    <world name="pista_corredor">
+        <physics name="1ms" type="ignored">
+            <max_step_size>0.001</max_step_size>
+            <real_time_factor>1.0</real_time_factor>
+        </physics>
+        
+        <plugin filename="libgz-sim-physics-system.so" name="gz::sim::systems::Physics"></plugin>
+        <plugin filename="libgz-sim-user-commands-system.so" name="gz::sim::systems::UserCommands"></plugin>
+        <plugin filename="libgz-sim-scene-broadcaster-system.so" name="gz::sim::systems::SceneBroadcaster"></plugin>
+        <plugin filename="libgz-sim-sensors-system.so" name="gz::sim::systems::Sensors">
+            <render_engine>ogre2</render_engine>
+        </plugin>
+
+        <light type="directional" name="sol_da_pista">
+            <cast_shadows>true</cast_shadows>
+            <pose>0 0 10 0 0 0</pose>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+            <direction>-0.5 0.1 -0.9</direction>
+        </light>
+
+        <model name="ground_plane">
+            <static>true</static>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+                    <material>
+                        <ambient>0.5 0.5 0.5 1</ambient>
+                        <diffuse>0.5 0.5 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="ext_n"><static>true</static><pose>5 0 0.5 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.1 10 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 10 1</size></box></geometry><material><ambient>0 0 1 1</ambient><diffuse>0 0 1 1</diffuse></material></visual></link></model>
+        <model name="ext_s"><static>true</static><pose>-5 0 0.5 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.1 10 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 10 1</size></box></geometry><material><ambient>0 0 1 1</ambient><diffuse>0 0 1 1</diffuse></material></visual></link></model>
+        <model name="ext_l"><static>true</static><pose>0 5 0.5 0 0 1.5708</pose><link name="l"><collision name="c"><geometry><box><size>0.1 10 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 10 1</size></box></geometry><material><ambient>0 0 1 1</ambient><diffuse>0 0 1 1</diffuse></material></visual></link></model>
+        <model name="ext_o"><static>true</static><pose>0 -5 0.5 0 0 1.5708</pose><link name="l"><collision name="c"><geometry><box><size>0.1 10 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 10 1</size></box></geometry><material><ambient>0 0 1 1</ambient><diffuse>0 0 1 1</diffuse></material></visual></link></model>
+
+        <model name="int_n"><static>true</static><pose>3 0 0.5 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.1 6 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 6 1</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+        <model name="int_s"><static>true</static><pose>-3 0 0.5 0 0 0</pose><link name="l"><collision name="c"><geometry><box><size>0.1 6 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 6 1</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+        <model name="int_l"><static>true</static><pose>0 3 0.5 0 0 1.5708</pose><link name="l"><collision name="c"><geometry><box><size>0.1 6 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 6 1</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+        <model name="int_o"><static>true</static><pose>0 -3 0.5 0 0 1.5708</pose><link name="l"><collision name="c"><geometry><box><size>0.1 6 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 6 1</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    </world>
+</sdf>
