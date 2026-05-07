@@ -1,7 +1,6 @@
 #!/bin/bash
 set -e
 
-colcon test \
-        --merge-install \
-        --symlink-install \
-        --return-code-on-test-failure
+if [ -f install/setup.bash ]; then source install/setup.bash; fi
+colcon test --merge-install
+colcon test-result --all --verbose
