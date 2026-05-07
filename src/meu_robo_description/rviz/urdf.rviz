@@ -1,0 +1,33 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      Reference Frame: <Fixed Frame>
+    - Class: rviz_default_plugins/RobotModel
+      Description Topic:
+        Value: /robot_description
+      Enabled: true
+      Name: RobotModel
+      Visual Enabled: true
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: TF
+      Show Axes: true
+    - Class: rviz_default_plugins/LaserScan
+      Enabled: true
+      Name: LaserScan
+      Topic:
+        Value: /scan
+      Size (m): 0.15
+      Style: Points
+      Color Transformer: FlatColor
+      Color: 255; 0; 0
+      Decay Time: 10.0 # Faz os pontos ficarem na tela por 10 segundos, desenhando a pista
+  Global Options:
+    Fixed Frame: odom # MUDANÇA CRUCIAL: Referência de movimento
+    Frame Rate: 30

@@ -4,8 +4,10 @@
 	"dockerFile": "Dockerfile",
 	"build": {
 		"args": {
-			"ROS_DISTRO": "jazzy",
-			"ROS_VARIANT": "full"
+			"WORKSPACE": "${containerWorkspaceFolder}"
+			// "USERNAME": "ros",
+			// "USER_UID": "1000", //Change to match your UID
+			// "USER_GID": "1000" // Change to match your GID
 		},
 		"options": ["--pull"]
 	},
